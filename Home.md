@@ -1,8 +1,6 @@
-# Py-CI Wiki
-
 Py-CI simplifies the deployment of continuous integration workflows for repos on github. The key components in configuring Py-CI are the global and repo-level XML settings files.
 
-## `global.xml` File
+# `global.xml` File
 
 The global configuration file has settings that affect _all_ the repositories installed on the server.
 
@@ -35,7 +33,7 @@ export PYCI_XML="~/path/to/global.xml"
 
 You will want to add that line to your bash profile so that the variable is also available when the cron runs.
 
-## `repo.xml` File
+# `repo.xml` File
 
 Each repo that the CI server monitors needs its own XML settings file. When a new repo is "installed" by the CI server, the location of its settings file is saved. Each time the repo is monitored by cron, the current state of the settings file is used; any changes made in the meanwhile take effect.
 
@@ -59,4 +57,4 @@ Each repo that the CI server monitors needs its own XML settings file. When a ne
 </cirepo>
 ```
 
-As can be seen from the example above, the repository level settings are a little bit more complicated than the global settings file. Each of the tags and attributes is explained in [Repository Level Settings].
+As can be seen from the example above, the repository level settings are a little bit more complicated than the global settings file. Each of the tags and attributes is explained in [Repository Level Settings](https://github.com/rosenbrockc/ci/wiki/Repository-Level-Settings).
