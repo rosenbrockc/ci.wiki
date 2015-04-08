@@ -1,0 +1,1 @@
+This page describes how your unit tests should interact with the CI server to work within the constraints imposed by the implementation.
