@@ -14,6 +14,7 @@ The global configuration file has settings that affect _all_ the repositories in
   <var name="WIKI" value="wiki.url.com/wiki/core" />
   <var name="DATAFILE" value="~/.ci.data.json" />
   <var name="ARCHFILE" value="~/.ci.archive.json" />
+  <var name="VENV" value="ci" />
 </variables>
 ```
 
@@ -24,6 +25,8 @@ Each `<var>` entry in the global configuration file specifies a name-value pair.
 - **_WIKI_**: defines the FQDN and (optionally) a relative path to the wiki core files (i.e. the folder that contains the `api.php` page.
 - **_DATAFILE_**: specifies the path to a JSON file that tracks which github repos are being monitored by the CI server when it is run with the `-cron` parameter.
 - **_ARCHFILE_**: specifies the path to the JSON archive file. The archive tracks specific pull requests for those repos being monitored by the server.
+- **_VENV_**: the name of a `virtualenv` (managed by `virtualenvwrapper`) that will be initialized before the CI server attempts to run the checks and tests. *Required* in order to run CI server.
+- **_SERIAL_**: when true, the CI server will never run two repository checks at the same time. This is _only_ useful if the unit tests are extremely disk intensive, since most servers have multiple cores. The default is to run in parallel. See details on [crontab implementation](https://github.com/rosenbrockc/ci/wiki/Cron-Implementation).
 
 Other custom variables with unique names can be referenced (they needn't be capitalized) in the `repo.xml` file by using `@CUSTVAR` (i.e. `@` followed by the variable name, case-sensitive). Once you have created a global configuration file, you should reference it using an environment variable:
 
