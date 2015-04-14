@@ -1,0 +1,1 @@
+Here we summarize the way the cron tab gets configured, why it is configured that way and how to work with it.
