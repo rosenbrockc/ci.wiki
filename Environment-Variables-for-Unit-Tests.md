@@ -1,3 +1,5 @@
 Because the pull request checking and unit tests are all run using cron, the environment variables available in your `.bash_profile`, `.profile` or `.bash_rc` are _not_ available to the cron even though it is running under your user account. To overcome this problem, all the cron commands that PyCI configures run through a wrapper script that first executes your profile for setting environment variables, executing other pre-req scripts etc.
 
 To set your environmental vars, create a file called `~/.cron_profile` and copy across any variable values you need. **IMPORTANT**: variable replacement does not work from within cron. Thus `PATH=/usr/local/bin:$PATH` is interpreted without replacing the current value of `$PATH`. All your variable values should be hard-coded.
+
+**IMPORTANT!** The global configuration variable `PYCI_XML` _must_ be set in the ~/.cron_profile file. If the file does not exist, PyCI will create it automatically and set the value to the one in your bash profile.
