@@ -6,8 +6,8 @@ With this paradigm in mind, we use the following conventions.
 
 1. The CI server only considers the _return code_ of the executable that runs the unit testing to determine if it was successful.
 2. **Return Code: 0** means that the unit tests ran properly and scored 100%.
-3. **Return Code: 1** means that the tests ran properly, scored 100%, but were significantly _slower_ than previous runs. This can indicate a performance-related bug that was introduced by the pull request, even if the results are still correct.
-4. **Other Codes** indicate failure of one form or another. The CI server just treats these all the same and posts a failure message.
+3. **Return Code: 3** means that the tests ran properly, scored 100%, but were significantly _slower_ than previous runs. This can indicate a performance-related bug that was introduced by the pull request, even if the results are still correct.
+4. **Other Codes** (not 1 or 2) indicate failure of one form or another. The CI server just treats these all the same and posts a failure message.
 
 For all of the above codes the CI server also posts detailed information to the wiki.
 
